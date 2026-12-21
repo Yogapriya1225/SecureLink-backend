@@ -25,7 +25,7 @@ import adminRoutes from './routes/adminRoutes.js';
 const app = express();
 app.set('trust proxy', env.trustProxy); // set TRUST_PROXY=1 behind a load balancer
 app.use(requestLogger);
-app.use(helmet());
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 // Only listed browser origins are allowed. Tools like Postman send no Origin header.
 app.use(cors({ origin: env.clientUrls }));
 app.use(express.json({ limit: '20kb' }));

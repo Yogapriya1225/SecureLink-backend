@@ -18,7 +18,10 @@ export const env = {
     apiKey: e.CLOUDINARY_API_KEY || '',
     apiSecret: e.CLOUDINARY_API_SECRET || '',
   },
-  clientUrls: (e.CLIENT_URL || 'http://localhost:5173').split(',').map((s) => s.trim()).filter(Boolean),
+  clientUrls: (e.CLIENT_URL || 'http://localhost:5173')
+    .split(',')
+    .map((s) => s.trim().replace(/^["']|["']$/g, '').replace(/\/+$/, ''))
+    .filter(Boolean),
   baseUrl: (e.BASE_URL || 'http://localhost:5000').replace(/\/+$/, ''),
   safeBrowsingKey: e.GOOGLE_SAFE_BROWSING_API_KEY || '',
   gemini: {
